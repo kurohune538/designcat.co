@@ -1,0 +1,52 @@
+{
+  "additional": [
+    {"slug":"nbolt-web","client":"合同会社NBOLT","title":"Webサイトの企画・設計・構築","category":"Web制作","summary":"Webサイトの企画、設計、構築を支援。構想を整理し、サイトとして形にする工程を担当しました。","services":["software-development","fde"]},
+    {"slug":"psychic-vr-lab","client":"株式会社Psychic VR Lab（当時）","title":"NFT NYC関連業務・TA支援","category":"XR・イベント支援","summary":"NFT NYCに関わる業務とTA支援に参画しました。","services":["fde"]},
+    {"slug":"rana-system","client":"株式会社ラナデザインアソシエイツ","title":"継続的なシステム開発","category":"ソフトウェア開発","summary":"システム開発の業務に継続的に参画。制作・開発を担うチームを支援しました。","services":["software-development","fde"]},
+    {"slug":"lidge-web","client":"LIDGE株式会社","title":"Webサイトの構築・改修","category":"Web制作・UI","summary":"トップページ、Q&Aなどのページ制作やサイトマップ設計を含む、Webサイトの構築・改修を支援しました。","services":["software-development"]},
+    {"slug":"kototou-design","client":"株式会社コトトウ","title":"デザインコンサルティング","category":"デザイン支援","summary":"デザインコンサルティング業務を担当し、デザインに関する検討を支援しました。","services":["fde"]},
+    {"slug":"sorano-me","client":"株式会社sorano me","title":"デザイン制作・開発","category":"デザイン・開発","summary":"デザイン制作と開発業務に継続的に参画しました。","services":["software-development","fde"]},
+    {"slug":"vipo-research","client":"特定非営利活動法人映像産業振興機構（VIPO）","title":"米国のメディアアート調査","category":"リサーチ","summary":"米国におけるメディアアートの調査に協力し、調査レポートを作成しました。","services":["fde"]},
+    {"slug":"estie-web","client":"株式会社estie","title":"Webサイトのデザイン・開発","category":"Web制作・開発","summary":"Webサイトのデザインと開発を担当しました。","services":["software-development"]},
+    {"slug":"morning-after-web","client":"morning after cutting my hair, Inc.","title":"Webデザイン制作","category":"Web制作","summary":"Webサイトに関するデザイン制作を担当しました。","services":["software-development"]},
+    {"slug":"libora-system","client":"株式会社Libora","title":"Liboraシステムのデザイン・開発","category":"UI・システム開発","summary":"システムの検討、デザイン、開発に継続的に参画しました。","services":["software-development","fde"]},
+    {"slug":"wota-wordpress","client":"WOTA株式会社","title":"WordPressテーマ制作","category":"Web制作","summary":"Webサイトで使用するWordPressテーマの制作を担当しました。","services":["software-development"]},
+    {"slug":"67industries-system","client":"67industries合同会社","title":"システム開発・追加開発","category":"ソフトウェア開発","summary":"システム開発と追加機能の開発業務に参画しました。","services":["software-development"]},
+    {"slug":"recruit-zexy-ui","client":"株式会社リクルートゼクシィなび","title":"UIデザイン・Web実装","category":"UI・フロントエンド","summary":"デザインとHTML・CSS・JavaScriptによる画面実装を担当しました。","services":["software-development"]},
+    {"slug":"ocha-university-web","client":"国立大学法人お茶の水女子大学","title":"大学Webサイトの構築","category":"大学・Web制作","summary":"Webサイトの構成、デザイン、コーディング、サーバー実装を担当しました。","services":["software-development","dx"]},
+    {"slug":"kakaritsuke-web","client":"株式会社Kakaritsuke","title":"Webサイトのデザイン・コーディング","category":"Web制作","summary":"要件定義、ディレクション、デザイン、HTML・CSS・JavaScriptによる実装を担当しました。","services":["software-development"]},
+    {"slug":"grani-grandstyle","client":"株式会社グラニ","title":"GrandStyleのリニューアル","category":"メディアサイト制作","summary":"メディアサイト「GrandStyle」のリニューアルに関わる制作を担当しました。","services":["software-development"]},
+    {"slug":"am-corporate","client":"株式会社am.","title":"コーポレートサイト制作・写真撮影","category":"Web制作・撮影","summary":"UI・コンセプト設計、写真撮影、WordPressによるサイト実装を担当しました。","services":["software-development"]},
+    {"slug":"a-m-web","client":"株式会社a.m.","title":"Webサイトのデザイン・実装","category":"Web制作","summary":"UI、ビジュアル、背景素材の制作とデプロイに関わりました。","services":["software-development"]},
+    {"slug":"tuideny-ordering","client":"Tuideny","title":"食材提案・注文決済サービス","category":"Webシステム","summary":"要件定義、ログイン、食材提案・リクエスト、注文決済、通知、インフラ、テストを含む開発を担当しました。","services":["software-development","dx"]},
+    {"slug":"mapconcierge-platform","client":"マップコンシェルジュ株式会社","title":"Web・データベース・API開発","category":"Web・データ基盤","summary":"企画、画面、データベース、API、サーバー構築など、複数の開発領域を支援しました。","services":["software-development","dx","fde"]},
+    {"slug":"3sunny-requirements","client":"株式会社3Sunny","title":"システム改修の要件定義","category":"要件定義","summary":"既存システムの改修に向けた要件定義を担当しました。","services":["dx","software-development","fde"]},
+    {"slug":"fourpoint-web","client":"フォーポイント株式会社","title":"PC・スマートフォン向けWeb実装","category":"Web制作","summary":"要件定義と、PC・スマートフォン向け画面のマークアップを担当しました。","services":["software-development"]},
+    {"slug":"t-square-food-ui","client":"ティ・スクエア株式会社","title":"飲食店向け画面・管理機能の開発","category":"業務システム・UI","summary":"Drink・Foodのスマートフォン向け画面、管理画面、データベース・APIの開発に関わりました。","services":["software-development","dx"]},
+    {"slug":"machilda-arart","client":"株式会社間チルダ","title":"ARART Android版の開発・保守","category":"AR・モバイルアプリ","summary":"Androidアプリの機能追加、保守、コンテンツの差し替え、ダウンロード機能に関わる開発を担当しました。","services":["software-development"]},
+    {"slug":"yokohama-community-web","client":"NPO法人横浜コミュニティデザイン・ラボ","title":"地域に関わるWebサイト制作","category":"Web制作・地域支援","summary":"トップページ、サブページ、コンセプトページなどのWebサイト制作を担当しました。","services":["software-development","dx"]},
+    {"slug":"photon-mapping","client":"株式会社フォトン","title":"肝炎マッピングへの協力","category":"地理情報・可視化","summary":"肝炎マッピングのプロジェクトに関わる支援を行いました。","services":["software-development","dx"]},
+    {"slug":"osaka-cerd-deco","client":"大阪市立大学 都市防災教育研究センター（当時）","title":"DECOアプリ開発","category":"大学・防災・アプリ","summary":"都市防災教育研究センターのDECOアプリに関わる開発を担当しました。","services":["software-development","dx"]},
+    {"slug":"recruit-design","client":"株式会社リクルートホールディングス（当時）","title":"デザインコンサルティング","category":"デザイン支援","summary":"DesignCatとしてデザインコンサルティング業務を担当しました。","services":["fde"]},
+    {"slug":"terakoya","client":"テラコヤ","title":"取引実績","category":"その他取引先","summary":"取引先として掲載しています。個別の業務内容は掲載していません。","services":[],"nameOnly":true},
+    {"slug":"bonzuttner","client":"株式会社BonZuttner","title":"取引実績","category":"その他取引先","summary":"取引先として掲載しています。個別の業務内容は掲載していません。","services":[],"nameOnly":true},
+    {"slug":"robote","client":"ロボテ","title":"取引実績","category":"その他取引先","summary":"取引先として掲載しています。個別の業務内容は掲載していません。","services":[],"nameOnly":true},
+    {"slug":"pency","client":"ペンシー株式会社","title":"取引実績","category":"その他取引先","summary":"取引先として掲載しています。個別の業務内容は掲載していません。","services":[],"nameOnly":true},
+    {"slug":"ino-shachu","client":"NPO法人伊能社中","title":"取引実績","category":"その他取引先","summary":"取引先として掲載しています。個別の業務内容は掲載していません。","services":[],"nameOnly":true}
+  ],
+  "commerce": [
+    {"slug":"yokone-packaging","client":"横根みずほの里","title":"包装資材の販売","category":"資材販売","summary":"米袋・箱・のしなどの包装資材を販売しました。","services":[]},
+    {"slug":"tmu-equipment","client":"首都大学東京（当時）","title":"HTC VIVEの販売","category":"機器販売","summary":"VR機器の販売に関する取引です。機器の開発受託とは区別して紹介しています。","services":[]},
+    {"slug":"komenoma","client":"こめのま","title":"米の販売","category":"自社事業・物販","summary":"米の販売に取り組んだ事業です。購入者の個人名は掲載していません。","services":[]}
+  ],
+  "related": [
+    {"slug":"representative-eukarya","client":"代表個人の参画経験／Eukarya","title":"公共分野の地理情報・データ活用","category":"代表の職歴・公共案件参画","summary":"Eukaryaでの共同創業・CDO、開発・チームリードの経験。Re:Earth、PLATEAU View、Project LINKS、住居表示台帳共通システムなどに参画しました。官公庁とのDesignCatの直接取引を示すものではありません。","services":["dx","software-development","fde"]},
+    {"slug":"representative-townwork","client":"代表個人の参画経験／リクルートホールディングス","title":"タウンワークのUXリサーチ・改善","category":"代表の職歴","summary":"タウンワークに関するUXリサーチと改善に関わった、代表個人の職歴です。","services":["software-development","fde"]},
+    {"slug":"representative-rainbowapps","client":"代表個人の経験／GCLOUD Inc.・RainbowApps","title":"スクール関連業務","category":"創業前の経験","summary":"DesignCat創業前に、代表個人としてスクール関連業務に関わりました。","services":["fde"]},
+    {"slug":"pokebuddy","client":"代表によるプロダクト開発","title":"PokeBuddy","category":"アプリ・AI活用","summary":"React Native・TypeScriptを用いたアプリ開発と、AIを活用した開発・運用。受託案件ではなく、プロダクトを継続して育てる経験です。","services":["software-development","ai-development"]},
+    {"slug":"comicholic","client":"代表によるプロダクト開発","title":"ComicHolic","category":"Web・モバイル","summary":"Web・モバイル、API、データ取り込み、SEO、運用改善に取り組むプロダクト開発です。","services":["software-development","ai-development"]},
+    {"slug":"studio-hub","client":"代表によるツール開発","title":"Studio Hub","category":"AI・業務ツール","summary":"案件、作業記録、GitHubの差分、成果物をまとめる開発業務ツール。AIを使う開発作業の管理に取り組んでいます。","services":["ai-development","dx"]},
+    {"slug":"dochub","client":"開発プロジェクト","title":"Dochub","category":"Web制作・関連プロジェクト","summary":"Sketchの調整とHTML・CSSの制作に関わるプロジェクト。取引先を特定した実績とは分けて紹介しています。","services":["software-development"]},
+    {"slug":"interactive-research","client":"代表による研究・作品制作","title":"Epitaph of the Earth／Cascade／GROOVE","category":"研究・メディアアート","summary":"インタラクティブ作品、センサーとソフトウェアを組み合わせた試作に取り組んだ研究・作品制作です。","services":["hardware","software-development"]}
+  ]
+}

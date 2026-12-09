@@ -37,6 +37,37 @@
   document.querySelector('[data-copy-email]')?.addEventListener('click', () => {
     copyText(email, document.querySelector('[data-copy-status]'), 'コピーできませんでした。' + email + ' を選択してコピーしてください。');
   });
+  const portfolioControls = document.getElementById('portfolio-controls');
+  if (portfolioControls) {
+    const search = document.getElementById('portfolio-search');
+    const filter = document.getElementById('portfolio-service');
+    const rows = Array.from(document.querySelectorAll('#projects [data-portfolio-item]'));
+    const normalize = text => text.normalize('NFKC').toLocaleLowerCase('ja');
+    const content = rows.map(row => normalize(row.textContent));
+    const requested = new URLSearchParams(location.search).get('service');
+    if (Array.from(filter.options).some(option => option.value === requested)) filter.value = requested;
+    function filterPortfolio() {
+      const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+      let visible = 0;
+      rows.forEach((row, index) => {
+        const matches = (filter.value === 'all' || row.dataset.services.split(' ').includes(filter.value)) && words.every(word => content[index].includes(word));
+        row.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      document.getElementById('portfolio-count').textContent = visible + '件を表示 / 全' + rows.length + '件';
+      document.getElementById('portfolio-empty').hidden = visible > 0;
+    }
+    portfolioControls.hidden = false;
+    search.addEventListener('input', filterPortfolio);
+    filter.addEventListener('change', filterPortfolio);
+    document.getElementById('portfolio-reset').addEventListener('click', () => {
+      search.value = '';
+      filter.value = 'all';
+      filterPortfolio();
+      search.focus();
+    });
+    filterPortfolio();
+  }
   const form = document.getElementById('inquiry-form');
   if (!form) return;
   const service = document.getElementById('service');
