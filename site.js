@@ -22,7 +22,7 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') closeMenu(true);
   });
-  window.matchMedia('(min-width: 851px)').addEventListener('change', event => {
+  window.matchMedia('(min-width: 1001px)').addEventListener('change', event => {
     if (event.matches) closeMenu();
   });
   async function copyText(text, status, fallback) {
@@ -41,8 +41,21 @@
   if (!form) return;
   const service = document.getElementById('service');
   const allowed = Array.from(service.options, option => option.value);
-  const requested = new URLSearchParams(location.search).get('service');
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('service');
   if (allowed.includes(requested)) service.value = requested;
+  const reference = document.getElementById('case-reference');
+  const requestedCase = params.get('case');
+  const caseOptions = Array.from(reference.options);
+  const matchedCase = caseOptions.find(option => option.value && option.value === requestedCase);
+  if (matchedCase) {
+    reference.value = matchedCase.value;
+    if (!allowed.includes(requested)) service.value = matchedCase.dataset.service;
+  }
+  reference.addEventListener('change', () => {
+    const topic = reference.selectedOptions[0].dataset.service;
+    if (allowed.includes(topic)) service.value = topic;
+  });
   const preview = document.getElementById('inquiry-preview');
   const messagePreview = document.getElementById('mail-preview');
   const status = document.getElementById('inquiry-status');
@@ -63,7 +76,8 @@
     const timing = document.getElementById('timing').value.trim();
     const topic = service.options[service.selectedIndex].text;
     const subject = '【開発のご相談】' + topic;
-    const body = ['株式会社DesignCat ご担当者様', '', '以下の内容について相談したく、ご連絡しました。', '', '■相談テーマ', topic, '', '■会社・組織名／お名前', name || '（未記入）', '', '■やりたいこと・困っていること', description, '', '■希望時期・予算の目安', timing || '未定', '', 'よろしくお願いいたします。'].join('\n');
+    const caseContext = reference.value ? ['■参考にした実績', reference.selectedOptions[0].text, '', ''] : [];
+    const body = ['株式会社DesignCat ご担当者様', '', '以下の内容について相談したく、ご連絡しました。', '', '■相談テーマ', topic, '', ...caseContext, '■会社・組織名／お名前', name || '（未記入）', '', '■やりたいこと・困っていること', description, '', '■希望時期・予算の目安', timing || '未定', '', 'よろしくお願いいたします。'].join('\n');
     preparedText = '宛先: ' + email + '\n件名: ' + subject + '\n\n' + body;
     messagePreview.value = preparedText;
     document.getElementById('open-mail').href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);

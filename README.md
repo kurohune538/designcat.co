@@ -4,7 +4,8 @@
 
 - `scripts/build.py` — 共通レイアウト、トップ、会社情報、問い合わせ、開発ガイドの生成元（Python 3.10以上・標準ライブラリのみ）
 - `data/services.json` — 6領域のサービス詳細とFAQの生成元
-- `index.html` / `services/` / `insights/` / `company/` / `contact/` / `privacy/` — 生成済みページ。直接編集せず生成元を更新する
+- `data/works.json` — 匿名化した支援実績6件の公開用原稿。社名、固有製品名、取引時期、契約・会計・メールの情報は含めない
+- `index.html` / `services/` / `works/` / `insights/` / `company/` / `contact/` / `privacy/` — 生成済みページ。直接編集せず生成元を更新する
 - `styles.css` / `site.js` — レスポンシブ表示・メニュー・相談メール作成補助
 - `scripts/check.py` — 内部リンク、アンカー、メタ情報、構造化データ、サイトマップ、共有画像の検証
 - `assets/` — ロゴ（公式データ `Design Cat inc完.ai` から抽出した SVG）、favicon、OGP画像
@@ -27,13 +28,13 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 現在の窓口は公開済みの `designcatinc@gmail.com` です。`/contact/` はメール文面の作成補助であり、サーバー送信フォームではありません。入力内容をブラウザ内で整形し、メールアプリ・Gmailを開くか、宛先と文面をコピーして利用者が送信します。確認画面を「送信完了」と表示しないこと。入力内容を永続保存・外部解析に送信しません。JavaScriptがなくてもメールリンクを利用できます。
 
-`?service=ai-development` などのテーマを受け取ります。値は選択肢の許可リストに限定し、自由入力をHTMLに挿入しません。メールアプリで長い文面を扱えない場合のために、Gmailとコピーの代替導線を用意しています。メール送信・受信の到達テストは未実施です。
+`?service=ai-development` などのテーマと `?service=dx&case=business-prototyping` などの公開事例を受け取ります。値は選択肢の許可リストに限定し、自由入力をHTMLに挿入しません。事例名はメール本文に引き継ぎ、相談者が選び直すこともできます。メールアプリで長い文面を扱えない場合のために、Gmailとコピーの代替導線を用意しています。メール送信・受信の到達テストは未実施です。
 
 Web上で送信を完結させるには、利用するフォームの受付先・送信基盤を確定し、スパム対策、受信確認、失敗時の表示を実装してから切り替えます。
 
 ## SEO・AI検索
 
-14のインデックス対象URLに固有のtitle・description・canonical・OGPを設定。主要本文はJavaScript不要で読めます。Organization / WebSite / Service / BreadcrumbList / Article と、可視本文に一致するFAQPageを出力します。FAQの構造化データはリッチリザルト表示やAI検索への引用を保証するものではありません。404はnoindex、サイトマップは公開URLのみを掲載。旧トップページの `#service`・`#company`・`#contact` を維持しています。
+21のインデックス対象URLに固有のtitle・description・canonical・OGPを設定。主要本文はJavaScript不要で読めます。Organization / WebSite / Service / BreadcrumbList / Article、実績一覧のCollectionPage / ItemListと、可視本文に一致するFAQPageを出力します。FAQの構造化データはリッチリザルト表示やAI検索への引用を保証するものではありません。404はnoindex、サイトマップは公開URLのみを掲載。旧トップページの `#service`・`#company`・`#contact` を維持しています。
 
 robots.txtは従来の検索クロール許可を維持しています。特殊なAI用ファイルを順位向上の根拠にはしません。設計の参考は [Google Search CentralのAI検索ガイド](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) と [OpenAIのクローラー情報](https://developers.openai.com/api/docs/bots) です。
 
@@ -42,7 +43,7 @@ robots.txtは従来の検索クロール許可を維持しています。特殊�
 - Search Consoleで所有権・サイトマップ受付・インデックス状況を確認する（この改修では管理画面への登録は未実施）。
 - 問い合わせ件数、商談化した相談テーマ、検索流入を月単位で確認し、説明や導線を改善する。
 - 解析サービスを接続する際は、利用者への説明を更新し、自由記述・名前・メール・メール作成URLを送らない。CTAクリックを実際の問い合わせ送信や受注として計上しない。
-- 許諾済みの実績が揃ったら、課題・担当範囲・成果・根拠を持つ事例を追加する。未確認の顧客名、導入件数、受注実績、認証、成果数値を追加しない。
+- 実績は確認できた担当範囲を公開原稿にまとめる。非公開の原資料や顧客との対応表を、この公開リポジトリへ置かない。社名等を出す場合は許諾を確認する。個人職歴、開始予定の案件、機器販売を会社の開発実績と混同せず、未確認の成果数値・認証を追加しない。
 - サービス範囲が変わったら本文・FAQ・構造化データを同時に更新する。公開・更新日時は実際の内容変更に合わせて管理する。
 
 外部解析タグは未接続です。検索順位、AI検索での引用、問い合わせ増加は公開直後に確定できないため、効果測定を別途行います。
