@@ -4,8 +4,8 @@
 
 - `scripts/build.py` — 共通レイアウト、トップ、会社情報、問い合わせ、開発ガイドの生成元（Python 3.10以上・標準ライブラリのみ）
 - `data/services.json` — 6領域のサービス詳細とFAQの生成元
-- `data/works.json` — 詳細ページで紹介する実績6件の公開用原稿
-- `data/portfolio.json` — その他の受託・取引実績22件、代表の開発・研究等8件。詳細6件と合わせて受託・取引一覧28件を構成する。契約・会計・メールなどの原資料は含めない
+- `data/works.json` — 詳細ページで紹介する実績5件の公開用原稿
+- `data/portfolio.json` — その他の受託・取引実績22件、代表の開発・研究等7件。詳細5件と合わせて受託・取引一覧27件を構成する。契約・会計・メールなどの原資料は含めない
 - `index.html` / `services/` / `works/` / `insights/` / `company/` / `contact/` / `privacy/` — 生成済みページ。直接編集せず生成元を更新する
 - `styles.css` / `site.js` — レスポンシブ表示・メニュー・相談メール作成補助
 - `scripts/check.py` — 内部リンク、アンカー、メタ情報、構造化データ、サイトマップ、共有画像の検証
@@ -31,13 +31,13 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 `?service=ai-development` などのテーマと `?service=dx&case=business-prototyping` などの公開事例を受け取ります。値は選択肢の許可リストに限定し、自由入力をHTMLに挿入しません。事例名はメール本文に引き継ぎ、相談者が選び直すこともできます。メールアプリで長い文面を扱えない場合のために、Gmailとコピーの代替導線を用意しています。メール送信・受信の到達テストは未実施です。
 
-受託・取引、代表の開発・研究等の全36項目から相談事例を選べます。`/works/` は28件の受託・取引を検索・領域で絞り込めます。本文はすべて静的HTMLに含め、JavaScript無効時も全件が読めます。各サービスページには関連する全項目を開閉式で掲載します。
+受託・取引、代表の開発・研究等の全34項目から相談事例を選べます。`/works/` は27件の受託・取引を検索・領域で絞り込めます。本文はすべて静的HTMLに含め、JavaScript無効時も全件が読めます。各サービスページには関連する全項目を開閉式で掲載します。
 
 Web上で送信を完結させるには、利用するフォームの受付先・送信基盤を確定し、スパム対策、受信確認、失敗時の表示を実装してから切り替えます。
 
 ## SEO・AI検索
 
-21のインデックス対象URLに固有のtitle・description・canonical・OGPを設定。主要本文はJavaScript不要で読めます。Organization / WebSite / Service / BreadcrumbList / Article、実績一覧のCollectionPage / ItemListと、可視本文に一致するFAQPageを出力します。FAQの構造化データはリッチリザルト表示やAI検索への引用を保証するものではありません。404はnoindex、サイトマップは公開URLのみを掲載。旧トップページの `#service`・`#company`・`#contact` を維持しています。
+20のインデックス対象URLに固有のtitle・description・canonical・OGPを設定。主要本文はJavaScript不要で読めます。Organization / WebSite / Service / BreadcrumbList / Article、実績一覧のCollectionPage / ItemListと、可視本文に一致するFAQPageを出力します。FAQの構造化データはリッチリザルト表示やAI検索への引用を保証するものではありません。404はnoindex、サイトマップは公開URLのみを掲載。旧トップページの `#service`・`#company`・`#contact` を維持しています。
 
 robots.txtは従来の検索クロール許可を維持しています。特殊なAI用ファイルを順位向上の根拠にはしません。設計の参考は [Google Search CentralのAI検索ガイド](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) と [OpenAIのクローラー情報](https://developers.openai.com/api/docs/bots) です。
 

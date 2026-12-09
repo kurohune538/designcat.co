@@ -25,7 +25,6 @@
   ],
   "commerce": [],
   "related": [
-    {"slug":"representative-eukarya","client":"代表個人の参画経験／Eukarya","title":"公共分野の地理情報・データ活用","category":"代表の職歴・公共案件参画","summary":"Eukaryaでの共同創業・CDO、開発・チームリードの経験。Re:Earth、PLATEAU View、Project LINKS、住居表示台帳共通システムなどに参画しました。官公庁とのDesignCatの直接取引を示すものではありません。","services":["dx","software-development","fde"]},
     {"slug":"representative-townwork","client":"代表個人の参画経験／リクルートホールディングス","title":"タウンワークのUXリサーチ・改善","category":"代表の職歴","summary":"タウンワークに関するUXリサーチと改善に関わった、代表個人の職歴です。","services":["software-development","fde"]},
     {"slug":"representative-rainbowapps","client":"代表個人の経験／GCLOUD Inc.・RainbowApps","title":"スクール関連業務","category":"創業前の経験","summary":"DesignCat創業前に、代表個人としてスクール関連業務に関わりました。","services":["fde"]},
     {"slug":"pokebuddy","client":"代表によるプロダクト開発","title":"PokeBuddy","category":"アプリ・AI活用","summary":"React Native・TypeScriptを用いたアプリ開発と、AIを活用した開発・運用。受託案件ではなく、プロダクトを継続して育てる経験です。","services":["software-development","ai-development"]},
