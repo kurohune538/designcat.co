@@ -60,8 +60,13 @@ def work_contact(work):
     return '/contact/?service=' + work['services'][0] + '&case=' + work['slug']
 
 
+def work_label(work):
+    return work['client'] + '｜' + work['title']
+
+
 def work_card(work):
     return f'''<article class="work-card"><p class="case-label">{e(work['category'])}</p>
+<p class="work-client">{e(work['client'])}</p>
 <h3><a href="/works/{work['slug']}/">{e(work['title'])}</a></h3><p class="work-summary">{e(work['summary'])}</p>
 {tags(work['tags'])}<a class="text-link" href="/works/{work['slug']}/">担当した支援を見る<span class="sr-only">：{e(work['title'])}</span></a></article>'''
 
@@ -72,7 +77,7 @@ def work_section(service=None):
         return ''
     title = 'この領域につながる実績' if service else '課題と向き合い、<br>形にしてきた経験。'
     note = 'デバイスに関わるUI・システムの設計支援をご紹介します。' if service in ('hardware', 'physical-ai') else '業務の要件整理から、画面・システムの開発、継続支援まで。'
-    return f'''<section class="section work-section" id="works"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>{title}</h2></div><a class="text-link" href="/works/">実績紹介をすべて見る</a></div><p class="work-intro">{note}<br>社名・製品名を伏せ、担当した支援内容をご紹介します。</p><div class="work-grid">{''.join(work_card(w) for w in selected)}</div></div></section>'''
+    return f'''<section class="section work-section" id="works"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>{title}</h2></div><a class="text-link" href="/works/">実績紹介をすべて見る</a></div><p class="work-intro">{note}<br>プロジェクトごとに、担当した支援内容をご紹介します。</p><div class="work-grid">{''.join(work_card(w) for w in selected)}</div></div></section>'''
 
 
 def page(path, title, description, body, schema=None, breadcrumbs=None, noindex=False):
@@ -101,7 +106,7 @@ def page(path, title, description, body, schema=None, breadcrumbs=None, noindex=
 <meta property="og:image" content="{BASE}/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DesignCat — AI・DXからハードウェア、ソフトウェアまで。構想から実装へ。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/styles.css?v=20261209-works"><script src="/site.js?v=20261209-works" defer></script>
+<link rel="stylesheet" href="/styles.css?v=20261209-clients"><script src="/site.js?v=20261209-works" defer></script>
 <script type="application/ld+json">{json_ld}</script>
 </head><body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -172,8 +177,8 @@ def service_pages():
 
 def works():
     description = 'DesignCatの実績紹介。業務の要件整理・試作、地理情報サービス、デバイス向けUI、Webリサーチ、予約システム、技術指導の経験を、担当範囲とともにご紹介します。'
-    items = [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + '/works/' + w['slug'] + '/', 'name': w['title']} for i, w in enumerate(WORKS)]
-    body = f'''<section class="page-hero work-index-hero wrap"><p class="eyebrow">SELECTED WORK</p><h1>事業の課題を、<br>動く仕組みへ。</h1><p class="page-lead">業務を理解し、体験を設計し、実装をつなぐ。<br>DesignCatが実際に関わったプロジェクトから、<br class="desktop-only">担当した支援と、次のご相談に活かせる経験をご紹介します。</p><div class="actions">{button('似た課題を相談する')}{button('実績を見る', '#projects', True)}</div><p class="work-disclosure">お客様の情報を守るため、社名・製品名などを伏せて掲載しています。</p></section>
+    items = [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + '/works/' + w['slug'] + '/', 'name': work_label(w)} for i, w in enumerate(WORKS)]
+    body = f'''<section class="page-hero work-index-hero wrap"><p class="eyebrow">SELECTED WORK</p><h1>事業の課題を、<br>動く仕組みへ。</h1><p class="page-lead">業務を理解し、体験を設計し、実装をつなぐ。<br>DesignCatが実際に関わったプロジェクトから、<br class="desktop-only">担当した支援と、次のご相談に活かせる経験をご紹介します。</p><div class="actions">{button('似た課題を相談する')}{button('実績を見る', '#projects', True)}</div></section>
 <section class="section section-soft" id="projects"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">PROJECT EXPERIENCE</p><h2>実際に担当したこと。</h2></div><p>一つの工程から、複数の領域をまたぐ支援まで。<br>ご自身の課題に近い事例をご覧ください。</p></div><div class="work-grid work-grid-index">{''.join(work_card(w) for w in WORKS)}</div></div></section>
 <section class="section"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">WHAT CONNECTS OUR WORK</p><h2>経験をつなぐ、<br>三つの強み。</h2></div></div><div class="case-grid"><article><p class="case-label">課題を整理する</p><h3>仕様が決まる前から。</h3><p>業務の要件整理やリサーチ、プロトタイピングの経験をもとに、何からつくるかを一緒に考えます。</p><a class="text-link" href="/services/dx/">DXの対応内容を見る</a></article><article><p class="case-label">領域をつなぐ</p><h3>画面と、裏側の仕組みを。</h3><p>デザインとフロントエンド、バックエンドを横断した開発経験をもとに、必要な技術と役割をつなぎます。</p><a class="text-link" href="/services/software-development/">ソフトウェア開発を見る</a></article><article><p class="case-label">チームを支える</p><h3>実装にも、技術の相談にも。</h3><p>継続的な開発やメンタリングの経験を活かし、チームに加わる形でもプロジェクトを支援します。</p><a class="text-link" href="/services/fde/">FDE・伴走支援を見る</a></article></div></div></section>
 <section class="contact-band" id="contact"><div class="wrap contact-band-inner"><div><p class="eyebrow">YOUR NEXT PROJECT</p><h2>「この事例に近い」から、<br>相談を始められます。</h2><p>今の業務、つくりたいもの、困っていること。<br>分かる範囲でお知らせください。</p></div>{button('実績をもとに相談する')}</div></section>'''
@@ -183,13 +188,13 @@ def works():
         path = '/works/' + w['slug'] + '/'
         related = [x for x in WORKS if x != w and set(x['services']) & set(w['services'])][:2]
         service_links = ''.join(f'<a href="/services/{slug}/">{e(BY_SLUG[slug]["name"])}</a>' for slug in w['services'])
-        body = f'''<article><header class="page-hero work-detail-hero wrap"><div><p class="eyebrow">PROJECT EXPERIENCE</p><p class="case-label">{e(w['category'])}</p><h1>{e(w['title'])}</h1><p class="page-lead">{e(w['summary'])}</p><div class="actions">{button('この事例に近い相談をする', work_contact(w))}</div></div><aside class="work-facts" aria-label="実績の概要"><dl><div><dt>支援先</dt><dd>{e(w['client'])}</dd></div><div><dt>担当領域</dt><dd>{tags(w['tags'])}</dd></div></dl><p class="small-note">社名・製品名を伏せ、担当した支援内容を掲載しています。</p></aside></header>
+        body = f'''<article><header class="page-hero work-detail-hero wrap"><div><p class="eyebrow">PROJECT EXPERIENCE</p><p class="case-label">{e(w['category'])}</p><p class="work-client">{e(w['client'])}</p><h1>{e(w['title'])}</h1><p class="page-lead">{e(w['summary'])}</p><div class="actions">{button('この事例に近い相談をする', work_contact(w))}</div></div><aside class="work-facts" aria-label="実績の概要"><dl><div><dt>支援先</dt><dd>{e(w['client'])}</dd></div><div><dt>担当領域</dt><dd>{tags(w['tags'])}</dd></div></dl></aside></header>
 <section class="section section-soft"><div class="wrap split-section"><div><p class="eyebrow">OUR ROLE</p><h2>担当した支援</h2></div><div class="reading"><p>{e(w['overview'])}</p><dl class="work-scope">{''.join('<div><dt>' + e(title) + '</dt><dd>' + e(text) + '</dd></div>' for title, text in w['scope'])}</dl></div></div></section>
 <section class="section"><div class="wrap split-section"><div><p class="eyebrow">OUR STRENGTH</p><h2>この経験から、<br>お手伝いできること。</h2></div><div class="reading"><p>{e(w['strength'])}</p><div class="work-service-links" aria-label="関連する対応領域">{service_links}</div></div></div></section>
 <section class="section compact-top"><div class="wrap work-inquiry"><div><p class="eyebrow">START A CONVERSATION</p><h2>こんな課題はありませんか。</h2><p class="work-question">「{e(w['consultation'])}」</p><p>{e(w['next_step'])}</p></div><div>{button('この事例を参考に相談する', work_contact(w))}<p class="small-note">相談テーマと事例名を引き継ぎます。<br>仕様や予算は未定でも構いません。</p></div></div></section></article>
 <section class="section section-soft"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">RELATED WORK</p><h2>ほかの支援実績</h2></div><a class="text-link" href="/works/">すべての実績を見る</a></div><div class="work-grid work-grid-index">{''.join(work_card(x) for x in related)}</div></div></section>'''
-        schema = [{'@type': 'Article', 'headline': w['title'], 'description': w['summary'], 'datePublished': '2026-12-09', 'dateModified': '2026-12-09', 'author': {'@id': BASE + '/#organization'}, 'publisher': {'@id': BASE + '/#organization'}, 'mainEntityOfPage': BASE + path, 'inLanguage': 'ja', 'image': BASE + '/assets/social-card.png', 'articleSection': w['category']}]
-        page(path, w['title'] + '｜実績紹介', w['summary'], body, schema, [('実績紹介', '/works/'), (w['title'], path)])
+        schema = [{'@type': 'Article', 'headline': work_label(w), 'description': w['summary'], 'datePublished': '2026-12-09', 'dateModified': '2026-12-09', 'author': {'@id': BASE + '/#organization'}, 'publisher': {'@id': BASE + '/#organization'}, 'mainEntityOfPage': BASE + path, 'inLanguage': 'ja', 'image': BASE + '/assets/social-card.png', 'articleSection': w['category'], 'about': {'@type': 'Organization', 'name': w['client']}}]
+        page(path, work_label(w) + '｜実績紹介', w['summary'], body, schema, [('実績紹介', '/works/'), (w['title'], path)])
 
 
 def company():
@@ -199,7 +204,7 @@ def company():
 
 def contact():
     options = '<option value="undecided">まだ決まっていない・複数の領域</option>' + ''.join(f'<option value="{s["slug"]}">{s["name"]}</option>' for s in SERVICES)
-    case_options = '<option value="">指定なし</option>' + ''.join(f'<option value="{w["slug"]}" data-service="{w["services"][0]}">{e(w["title"])}</option>' for w in WORKS)
+    case_options = '<option value="">指定なし</option>' + ''.join(f'<option value="{w["slug"]}" data-service="{w["services"][0]}">{e(work_label(w))}</option>' for w in WORKS)
     body = f'''<section class="page-hero wrap"><p class="eyebrow">LET’S TALK</p><h1>まずは、<br>お話を聞かせてください。</h1><p class="page-lead">解決したい課題も、これから形にしたいアイデアも。<br>仕様が決まる前から相談できます。</p></section>
 <section class="section compact-top"><div class="wrap contact-layout"><aside><h2>相談のきっかけは、<br>一言からで大丈夫です。</h2><p>「この作業を自動化したい」<br>「動く試作品が欲しい」<br>「開発チームに参加してほしい」</p><p>内容を確認のうえ、担当からご連絡します。<br>費用・期間は条件をお聞きしてご案内します。</p><div class="direct-contact"><span class="eyebrow">DIRECT EMAIL</span><a href="mailto:{EMAIL}">{EMAIL}</a><button class="text-button" data-copy-email type="button">メールアドレスをコピー</button><p data-copy-status role="status"></p></div></aside>
 <div class="contact-form-panel"><div class="form-heading"><h2>相談メールを作成する</h2><p>下の内容からメールの文面を作れます。<br>メールアプリを開き、内容を確認して送信してください。</p></div>
