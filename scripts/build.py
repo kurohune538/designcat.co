@@ -107,7 +107,8 @@ def visual_section(service=None):
         cards.append(f'''<article class="visual-card" id="visual-{v['slug']}">
 <figure><a class="visual-image" href="{e(img['src'])}" target="_blank" rel="noopener" aria-label="{e(v['name'])}の画像を大きく見る（新しいタブ）"><img src="{e(img['src'])}" width="{img['width']}" height="{img['height']}" alt="{e(img['alt'])}" loading="lazy" decoding="async"><span aria-hidden="true">画像を大きく見る ↗</span></a><figcaption>{e(img['caption'])}</figcaption></figure>
 <div class="visual-card-body"><p class="case-label">{e(v['category'])}</p><h3>{e(v['name'])}</h3><p class="visual-headline">{e(v['headline'])}</p><p>{e(v['summary'])}</p><dl class="visual-role"><dt>代表の担当</dt><dd>{e(v['role'])}</dd></dl><p class="visual-relationship">{e(v['relationship'])}</p><a class="text-link" href="{e(work_contact(by_slug[v['case']]))}">このような開発を相談する<span class="sr-only">：{e(v['name'])}</span></a></div></article>''')
-    return f'''<section class="section visual-section" id="visual-works"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">PRODUCTS IN PRACTICE</p><h2>画面から、実機まで。<br>つくってきたもの。</h2></div><p>代表が開発・制作に取り組んだ<br>プロダクトと研究作品を、実際の画像で紹介します。</p></div><div class="visual-grid">{''.join(cards)}</div><p class="small-note visual-note">受託・取引実績とは別に、代表のプロダクト開発・研究の経験を紹介しています。画面・写真は制作時の一例です。</p></div></section>'''
+    grid_class = "visual-grid visual-grid-single" if len(selected) == 1 else "visual-grid"
+    return f'''<section class="section visual-section" id="visual-works"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">PRODUCTS IN PRACTICE</p><h2>実際の画面から、<br>開発のイメージを。</h2></div><p>代表が開発・運用するプロダクトを、<br>実際の画面と担当内容で紹介します。</p></div><div class="{grid_class}">{''.join(cards)}</div><p class="small-note visual-note">代表によるプロダクト開発の一例です。画面は制作時点のもので、現在の表示と異なる場合があります。</p></div></section>'''
 
 
 def page(path, title, description, body, schema=None, breadcrumbs=None, noindex=False):
@@ -136,7 +137,7 @@ def page(path, title, description, body, schema=None, breadcrumbs=None, noindex=
 <meta property="og:image" content="{BASE}/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DesignCat — AI・DXからハードウェア、ソフトウェアまで。構想から実装へ。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/styles.css?v=20261209-visuals"><script src="/site.js?v=20261209-visuals" defer></script>
+<link rel="stylesheet" href="/styles.css?v=20261209-mirror"><script src="/site.js?v=20261209-mirror" defer></script>
 <script type="application/ld+json">{json_ld}</script>
 </head><body>
 <a class="skip" href="#main">本文へスキップ</a>

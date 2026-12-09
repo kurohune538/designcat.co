@@ -18,47 +18,5 @@
       "alt": "ComicHolicの人気漫画ランキング画面。期間・ジャンルの切り替えと作品一覧を表示。",
       "caption": "実際のランキング画面の一例"
     }
-  },
-  {
-    "slug": "groove-device",
-    "name": "GROOVE",
-    "category": "ウェアラブル・試作",
-    "relationship": "代表がチームで取り組んだ開発",
-    "headline": "手の動きを、音と光へ。",
-    "summary": "ジェスチャーで音・映像・照明を操作するグローブ型デバイス。センサーとアプリをつなぎ、動きによる表現を試作しました。",
-    "role": "企画、プロトタイピング、インタラクション・UI/UX設計",
-    "case": "interactive-research",
-    "services": [
-      "hardware",
-      "software-development"
-    ],
-    "image": {
-      "src": "/assets/works/groove-device.png",
-      "width": 500,
-      "height": 375,
-      "alt": "手に装着したGROOVEの黒いグローブ型デバイス。指と手の甲に発光部分が配置されている。",
-      "caption": "GROOVE ver.3の実機写真"
-    }
-  },
-  {
-    "slug": "epitaph-instrument",
-    "name": "Epitaph of the Earth",
-    "category": "センサー・インタラクション",
-    "relationship": "代表による研究・作品制作",
-    "headline": "物の特徴を、音に変える。",
-    "summary": "石を置き、センサーで読み取った特徴を音へ変換する作品。機器とソフトウェアを組み合わせ、触れて確かめられる体験を制作しています。",
-    "role": "コンセプト設計、筐体・センサーの試作、ソフトウェア制作",
-    "case": "interactive-research",
-    "services": [
-      "hardware",
-      "software-development"
-    ],
-    "image": {
-      "src": "/assets/works/epitaph-instrument.jpg",
-      "width": 1800,
-      "height": 1200,
-      "alt": "Epitaph of the Earthの木製装置。回転台に石が置かれ、その横にセンサーが配置されている。",
-      "caption": "石を読み取る装置の実機写真"
-    }
   }
 ]

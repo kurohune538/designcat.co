@@ -31,6 +31,6 @@
     {"slug":"comicholic","client":"代表によるプロダクト開発","title":"ComicHolic","category":"Web・モバイル","summary":"Web・モバイル、API、データ取り込み、SEO、運用改善に取り組むプロダクト開発です。","services":["software-development","ai-development"]},
     {"slug":"studio-hub","client":"代表によるツール開発","title":"Studio Hub","category":"AI・業務ツール","summary":"案件、作業記録、GitHubの差分、成果物をまとめる開発業務ツール。AIを使う開発作業の管理に取り組んでいます。","services":["ai-development","dx"]},
     {"slug":"dochub","client":"開発プロジェクト","title":"Dochub","category":"Web制作・関連プロジェクト","summary":"Sketchの調整とHTML・CSSの制作に関わるプロジェクト。取引先を特定した実績とは分けて紹介しています。","services":["software-development"]},
-    {"slug":"interactive-research","client":"代表による研究・作品制作","title":"Epitaph of the Earth／Cascade／GROOVE","category":"研究・メディアアート","summary":"インタラクティブ作品、センサーとソフトウェアを組み合わせた試作に取り組んだ研究・作品制作です。","services":["hardware","software-development"]}
+    {"slug":"interactive-research","client":"代表による研究・作品制作","title":"Cascade","category":"研究・メディアアート","summary":"Unreal Engineを用いたインタラクティブ作品の試作。映像表現を中心に開発を進めている研究・作品制作です。","services":["software-development"]}
   ]
 }
