@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="620" viewBox="0 0 620 620" role="img" aria-labelledby="title desc">
+<title id="title">AI・ソフトウェア・ハードウェアをつなぐ</title><desc id="desc">立体的な基板の中心にAIチップがあり、データ、アプリケーション、センサー、デバイスへ線がつながる概念図。</desc>
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c5d9ca"/></pattern>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fff5"/><stop offset="1" stop-color="#d3e8d4"/></linearGradient>
+<linearGradient id="chip" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#167650"/><stop offset="1" stop-color="#063b2a"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a7de8d" stop-opacity=".2"/><stop offset="1" stop-color="#d4eec2" stop-opacity=".65"/></linearGradient>
+<filter id="shadow" x="-30%" y="-40%" width="160%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs><rect x="10" y="15" width="600" height="570" fill="url(#grid)"/><circle cx="314" cy="316" r="234" fill="none" stroke="#d2e0d5" stroke-dasharray="4 9"/><ellipse cx="315" cy="443" rx="195" ry="54" fill="#1a6840" opacity=".13" filter="url(#shadow)"/>
+<path d="m76 326 235-134 238 135-237 137Z" fill="#d3e2d4" stroke="#8cba95"/><path d="m76 326 236 138 237-137v18L312 482 76 344Z" fill="#a9c6ad" stroke="#81a98b"/>
+<path d="m76 294 235-134 238 135-237 137Z" fill="#eef6e9" stroke="#94b99b"/><path d="m76 294 236 138 237-137v17L312 449 76 312Z" fill="#c7ddc8" stroke="#94b99b"/>
+<path d="m76 261 235-135 238 136-237 137Z" fill="url(#top)" stroke="#6a9e7a" stroke-width="1.3"/><path d="m76 261 236 138 237-137v14L312 413 76 275Z" fill="#c0d9c1" stroke="#7da786"/><path d="m312 399 237-137v14L312 413Z" fill="#8db59a"/>
+<g fill="none" stroke="#91b89a" stroke-width="1.4"><path d="m118 264 85-49 47 27M145 281l65-38 23 13M177 300l45-26 30 17M207 318l57-33m-26 51 53-30M340 339l68-40 63 1M362 356l56-33 34 1M381 247l55-32m-37 65 78-45M276 204l-27-15-60 35M305 185l34-19 89 51M460 282l34 20-56 32"/></g>
+<g fill="#eaffdd" stroke="#5b996c" stroke-width="1.4"><circle cx="118" cy="264" r="4"/><circle cx="145" cy="281" r="4"/><circle cx="177" cy="300" r="4"/><circle cx="207" cy="318" r="4"/><circle cx="238" cy="336" r="4"/><circle cx="362" cy="356" r="4"/><circle cx="471" cy="300" r="4"/><circle cx="477" cy="235" r="4"/><circle cx="436" cy="215" r="4"/></g>
+<g stroke="#729f7e" stroke-width="5"><path d="m218 246 30 17m-16-29 30 17m-14-28 30 17m-14-28 30 17m-16-28 30 17M329 329l30 17m-15-28 30 17m-14-28 30 17m-15-28 30 17m-15-28 30 17M246 299l-29 17m45-7-29 17m45-8-29 17m45-7-29 17M350 207l30-17m-15 27 30-17m-15 27 30-17m-14 27 30-17"/></g>
+<path d="m234 228 82-47 100 58-83 48Z" fill="#1d6243"/><path d="m234 228 99 59 83-48v43l-83 48-99-58Z" fill="#075130" stroke="#06482c"/><path d="m333 287 83-48v43l-83 48Z" fill="#073c2b"/><path d="m242 223 75-43 92 53-76 44Z" fill="url(#chip)" stroke="#2b8d59"/><path d="m254 223 63-36 79 46-63 36Z" fill="none" stroke="#5fb274" stroke-width=".8"/>
+<text x="0" y="0" text-anchor="middle" fill="#d1fa93" font-family="Arial,sans-serif" font-weight="700" font-size="33" transform="translate(327 238) rotate(30) skewX(-30)">AI</text>
+<path d="m169 169 144-83 147 84-146 85Z" fill="url(#glass)" stroke="#98c47c"/><path d="m169 169 145 86 146-85v7l-146 85-145-85Z" fill="#b6d39b" opacity=".55"/>
+<g stroke="#68a57b" stroke-width="1" stroke-dasharray="3 5" opacity=".6"><path d="M169 178v54m291-55v55M314 262v36M313 87v49"/></g><path d="m268 169 46-26 47 27-47 27Z" fill="none" stroke="#328e53" stroke-width="1.3"/><circle cx="314" cy="169" r="7" fill="#c8f577" stroke="#5e9c65"/>
+<g fill="#376f4c" stroke="#255b3e"><path d="m151 253 25-15 24 14v10l-25 15-24-14Z"/><path d="m182 234 25-15 24 14v10l-25 15-24-14Z"/><path d="m399 309 25-15 24 14v10l-25 15-24-14Z"/></g><g fill="#73a17b"><path d="m151 253 25-15 24 14-25 15Z"/><path d="m182 234 25-15 24 14-25 15Z"/><path d="m399 309 25-15 24 14-25 15Z"/></g>
+<g fill="#fff" stroke="#a8c9b0"><circle cx="311" cy="145" r="4"/><circle cx="103" cy="262" r="4"/><circle cx="522" cy="263" r="4"/><circle cx="311" cy="382" r="4"/></g>
+<g fill="none" stroke="#71a17e" stroke-width="1"><path d="M163 215H82v-62H37"/><path d="M440 213h72v-71h70"/><path d="M221 369H99v95H48"/><path d="M423 363h90v116h61"/></g>
+<g font-family="Arial,sans-serif" font-size="12" letter-spacing="1.5" fill="#39634a"><text x="35" y="137">SOFTWARE</text><text x="475" y="126">REAL WORLD</text><text x="45" y="488">DATA &amp; SENSORS</text><text x="439" y="504">HARDWARE</text></g>
+<g fill="#f3fbef" stroke="#5c986c" stroke-width="1.5"><rect x="42" y="170" width="43" height="30" rx="4"/><path d="m52 180 6 5-6 5m11 0h11"/><rect x="529" y="162" width="35" height="32" rx="5"/><circle cx="546" cy="178" r="7"/><circle cx="72" cy="431" r="13"/><path d="M65 431h14m-7-7v14"/><path d="m534 439 15-9 16 9v18l-16 9-15-9Z"/></g></svg>

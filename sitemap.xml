@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://designcat.co/</loc>
-    <lastmod>2026-09-17</lastmod>
-  </url>
+  <url><loc>https://designcat.co/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/services/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/services/ai-development/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/services/dx/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/services/physical-ai/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/services/hardware/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/services/fde/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/services/software-development/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/company/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/contact/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/insights/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/insights/ai-project-start/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/insights/physical-ai-prototype/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://designcat.co/privacy/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
