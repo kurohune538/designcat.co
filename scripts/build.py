@@ -10,6 +10,7 @@ SERVICES = json.loads((ROOT / 'data/services.json').read_text())
 BY_SLUG = {s['slug']: s for s in SERVICES}
 WORKS = json.loads((ROOT / 'data/works.json').read_text())
 PORTFOLIO = json.loads((ROOT / 'data/portfolio.json').read_text())
+VISUALS = json.loads((ROOT / 'data/visuals.json').read_text())
 PROJECTS = WORKS + PORTFOLIO['additional']
 REFERENCES = PROJECTS + PORTFOLIO['commerce'] + PORTFOLIO['related']
 DETAILED_WORKS = {w['slug'] for w in WORKS}
@@ -95,6 +96,20 @@ def work_section(service=None):
     return f'''<section class="section work-section" id="works"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">PROJECT EXPERIENCE</p><h2>{title}</h2></div><a class="text-link" href="/works/">実績・取引一覧 {len(PROJECTS)}件を見る</a></div><p class="work-intro">{note}</p>{content}</div></section>'''
 
 
+def visual_section(service=None):
+    selected = [v for v in VISUALS if service in v['services']] if service else VISUALS
+    if not selected:
+        return ''
+    by_slug = {w['slug']: w for w in REFERENCES}
+    cards = []
+    for v in selected:
+        img = v['image']
+        cards.append(f'''<article class="visual-card" id="visual-{v['slug']}">
+<figure><a class="visual-image" href="{e(img['src'])}" target="_blank" rel="noopener" aria-label="{e(v['name'])}の画像を大きく見る（新しいタブ）"><img src="{e(img['src'])}" width="{img['width']}" height="{img['height']}" alt="{e(img['alt'])}" loading="lazy" decoding="async"><span aria-hidden="true">画像を大きく見る ↗</span></a><figcaption>{e(img['caption'])}</figcaption></figure>
+<div class="visual-card-body"><p class="case-label">{e(v['category'])}</p><h3>{e(v['name'])}</h3><p class="visual-headline">{e(v['headline'])}</p><p>{e(v['summary'])}</p><dl class="visual-role"><dt>代表の担当</dt><dd>{e(v['role'])}</dd></dl><p class="visual-relationship">{e(v['relationship'])}</p><a class="text-link" href="{e(work_contact(by_slug[v['case']]))}">このような開発を相談する<span class="sr-only">：{e(v['name'])}</span></a></div></article>''')
+    return f'''<section class="section visual-section" id="visual-works"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">PRODUCTS IN PRACTICE</p><h2>画面から、実機まで。<br>つくってきたもの。</h2></div><p>代表が開発・制作に取り組んだ<br>プロダクトと研究作品を、実際の画像で紹介します。</p></div><div class="visual-grid">{''.join(cards)}</div><p class="small-note visual-note">受託・取引実績とは別に、代表のプロダクト開発・研究の経験を紹介しています。画面・写真は制作時の一例です。</p></div></section>'''
+
+
 def page(path, title, description, body, schema=None, breadcrumbs=None, noindex=False):
     graph = [ORG, {'@type': 'WebSite', '@id': BASE + '/#website', 'name': '株式会社DesignCat', 'url': BASE + '/', 'inLanguage': 'ja', 'publisher': {'@id': BASE + '/#organization'}}]
     if schema:
@@ -121,7 +136,7 @@ def page(path, title, description, body, schema=None, breadcrumbs=None, noindex=
 <meta property="og:image" content="{BASE}/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DesignCat — AI・DXからハードウェア、ソフトウェアまで。構想から実装へ。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/styles.css?v=20261209-portfolio"><script src="/site.js?v=20261209-portfolio" defer></script>
+<link rel="stylesheet" href="/styles.css?v=20261209-visuals"><script src="/site.js?v=20261209-visuals" defer></script>
 <script type="application/ld+json">{json_ld}</script>
 </head><body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -157,6 +172,8 @@ def home():
 
 <section class="section services-section" id="service"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">WHAT WE BUILD</p><h2>つくる力を、<br>領域の境界なく。</h2></div><p>業務を知る。体験を描く。仕組みをつくる。<br>必要な技術を組み合わせ、<br>事業に合う形へ実装します。</p></div><div class="service-grid">{''.join(service_card(s) for s in SERVICES)}</div></div></section>
 
+{visual_section()}
+
 {work_section()}
 
 <section class="section usecases" id="usecases"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">START WITH YOUR CHALLENGE</p><h2>その課題から、<br>一緒に始められます。</h2></div><p>技術の名前が分からなくても大丈夫です。<br>相談テーマの例をご紹介します。</p></div><div class="case-grid">
@@ -183,6 +200,7 @@ def service_pages():
 <section class="section"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">WHAT WE DO</p><h2>支援できること</h2></div></div><div class="deliverable-grid">{''.join('<article><h3>' + e(name) + '</h3><p>' + e(text) + '</p></article>' for name, text in s['deliverables'])}</div></div></section>
 <section class="section compact-top"><div class="wrap example-panel"><div><p class="eyebrow">PROJECT SCENARIO</p><h2>例えば、こんな相談から。</h2><p class="small-note">想定される相談例です。</p></div><div><h3>「{s['example'][0]}」</h3><p>{s['example'][1]}</p>{button('似た課題を相談する', '/contact/?service=' + slug, True)}</div></div></section>
 <section class="section section-soft"><div class="wrap split-section"><div><p class="eyebrow">DELIVERABLES</p><h2>成果物と進め方</h2></div><div class="reading"><ul class="check-list">{''.join('<li>' + e(x) + '</li>' for x in s['outputs'])}</ul><p class="small-note">具体的な成果物・権利・納品形式は、契約時に合意します。</p><h3>着手前に確認すること</h3><p>{s['considerations']}</p></div></div></section>
+{visual_section(slug)}
 {work_section(slug)}
 <section class="section"><div class="wrap split-section"><div><p class="eyebrow">QUESTIONS & ANSWERS</p><h2>よくあるご質問</h2></div>{faq_markup(s['faq'])}</div></section>
 <section class="section section-soft"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">CONNECTED SERVICES</p><h2>あわせて相談できる領域</h2></div></div><div class="service-grid related-grid">{''.join(service_card(BY_SLUG[x]) for x in s['related'])}</div></div></section>{contact_band()}'''
@@ -199,7 +217,8 @@ def works():
     commerce_jump = f'<a href="#commerce">物販・機器販売 {len(PORTFOLIO["commerce"])}件</a>' if PORTFOLIO['commerce'] else ''
     commerce_section = f'''<section class="section" id="commerce"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">OTHER BUSINESS</p><h2>物販・機器販売</h2></div><p>開発受託に加え、取り組んできた取引です。</p></div>{portfolio_rows(PORTFOLIO['commerce'])}</div></section>''' if PORTFOLIO['commerce'] else ''
     related_background = ' section-soft' if PORTFOLIO['commerce'] else ''
-    body = f'''<section class="page-hero work-index-hero wrap"><p class="eyebrow">PROJECT EXPERIENCE</p><h1>事業の課題を、<br>動く仕組みへ。</h1><p class="page-lead">企業、大学、地域の現場へ。<br>Web制作からシステム開発、デザイン、技術指導まで、<br class="desktop-only">これまで関わったプロジェクトと取引をご紹介します。</p><div class="actions">{button('似た課題を相談する')}{button('実績・取引一覧を見る', '#projects', True)}</div><nav class="portfolio-jumps" aria-label="実績の種類"><a href="#projects">受託・取引実績 {len(PROJECTS)}件</a>{commerce_jump}<a href="#related-experience">代表の開発・研究など {len(PORTFOLIO['related'])}件</a></nav></section>
+    body = f'''<section class="page-hero work-index-hero wrap"><p class="eyebrow">PROJECT EXPERIENCE</p><h1>事業の課題を、<br>動く仕組みへ。</h1><p class="page-lead">企業、大学、地域の現場へ。<br>Web制作からシステム開発、デザイン、技術指導まで、<br class="desktop-only">これまで関わったプロジェクトと取引をご紹介します。</p><div class="actions">{button('似た課題を相談する')}{button('実績・取引一覧を見る', '#projects', True)}</div><nav class="portfolio-jumps" aria-label="実績の種類"><a href="#visual-works">制作物の写真・画面</a><a href="#projects">受託・取引実績 {len(PROJECTS)}件</a>{commerce_jump}<a href="#related-experience">代表の開発・研究など {len(PORTFOLIO['related'])}件</a></nav></section>
+{visual_section()}
 <section class="section section-soft" id="projects"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">CLIENTS & PROJECTS</p><h2>実績・取引一覧</h2></div><p>担当内容から、近い課題を見つけてください。<br>詳しい事例や、ご相談へ進めます。</p></div><div class="portfolio-controls" id="portfolio-controls" hidden><div><label for="portfolio-search">受託・取引実績を検索</label><input id="portfolio-search" type="search" maxlength="120" placeholder="会社名、案件名、開発内容"></div><div><label for="portfolio-service">相談したい領域</label><select id="portfolio-service">{filters}</select></div><button id="portfolio-reset" class="button button-secondary" type="button">条件をクリア</button></div><p id="portfolio-count" class="portfolio-count" role="status" aria-live="polite">{len(PROJECTS)}件を掲載</p>{portfolio_rows(PROJECTS)}<p id="portfolio-empty" class="portfolio-empty" hidden>条件に合う実績がありません。検索語や領域を変更してください。</p><p class="small-note portfolio-note">取引先名は現在または取引当時の名称で掲載しています。各項目では、DesignCatが担当した支援内容を紹介しています。</p></div></section>
 {commerce_section}
 <section class="section{related_background}" id="related-experience"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">PRODUCTS & EXPERIENCE</p><h2>代表の開発・研究と、<br>関連するプロジェクト。</h2></div><p>受託実績と区別して、プロダクト開発、<br>代表個人の職歴、研究などを紹介します。</p></div>{portfolio_rows(PORTFOLIO['related'])}</div></section>

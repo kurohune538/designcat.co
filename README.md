@@ -4,11 +4,13 @@
 
 - `scripts/build.py` — 共通レイアウト、トップ、会社情報、問い合わせ、開発ガイドの生成元（Python 3.10以上・標準ライブラリのみ）
 - `data/services.json` — 6領域のサービス詳細とFAQの生成元
+- `data/visuals.json` — 制作物3点の実画像、担当範囲、説明、既存実績への参照。代表のプロダクト・研究作品として明記し、受託件数には加算しない
 - `data/works.json` — 詳細ページで紹介する実績5件の公開用原稿
 - `data/portfolio.json` — その他の受託・取引実績22件、代表の開発・研究等7件。詳細5件と合わせて受託・取引一覧27件を構成する。契約・会計・メールなどの原資料は含めない
 - `index.html` / `services/` / `works/` / `insights/` / `company/` / `contact/` / `privacy/` — 生成済みページ。直接編集せず生成元を更新する
 - `styles.css` / `site.js` — レスポンシブ表示・メニュー・相談メール作成補助
 - `scripts/check.py` — 内部リンク、アンカー、メタ情報、構造化データ、サイトマップ、共有画像の検証
+- `assets/works/` — ComicHolicの画面、GROOVEとEpitaph of the Earthの実機写真。画像内の制作物を変更せず、元の画像を掲載する
 - `assets/` — ロゴ（公式データ `Design Cat inc完.ai` から抽出した SVG）、favicon、OGP画像
 - `CNAME` — カスタムドメイン `designcat.co`
 
