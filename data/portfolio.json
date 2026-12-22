@@ -1,9 +1,9 @@
 {
   "additional": [
+    {"slug":"woven-by-toyota","client":"Woven by Toyota","title":"モビリティサービスのアプリ開発","category":"FDE・チーム参画","summary":"ウーブン・バイ・トヨタ株式会社のモビリティサービス開発チームに参画し、スマートフォンアプリのフロントエンド開発を担当しています。","services":["fde","software-development"]},
     {"slug":"nbolt-web","client":"合同会社NBOLT","title":"Webサイトの企画・設計・構築","category":"Web制作","summary":"Webサイトの企画、設計、構築を支援。構想を整理し、サイトとして形にする工程を担当しました。","services":["software-development","fde"]},
     {"slug":"psychic-vr-lab","client":"株式会社STYLY","title":"NFT NYC関連業務・TA支援","category":"XR・イベント支援","summary":"NFT NYCに関わる業務とTA支援に参画しました。","services":["fde"]},
     {"slug":"rana-system","client":"株式会社ラナデザインアソシエイツ","title":"継続的なシステム開発","category":"ソフトウェア開発","summary":"システム開発の業務に継続的に参画。制作・開発を担うチームを支援しました。","services":["software-development","fde"]},
-    {"slug":"lidge-web","client":"LIDGE株式会社","title":"Webサイトの構築・改修","category":"Web制作・UI","summary":"トップページ、Q&Aなどのページ制作やサイトマップ設計を含む、Webサイトの構築・改修を支援しました。","services":["software-development"]},
     {"slug":"kototou-design","client":"株式会社コトトウ","title":"デザインコンサルティング","category":"デザイン支援","summary":"デザインコンサルティング業務を担当し、デザインに関する検討を支援しました。","services":["fde"]},
     {"slug":"sorano-me","client":"株式会社sorano me","title":"デザイン制作・開発","category":"デザイン・開発","summary":"デザイン制作と開発業務に継続的に参画しました。","services":["software-development","fde"]},
     {"slug":"estie-web","client":"株式会社estie","title":"Webサイトのデザイン・開発","category":"Web制作・開発","summary":"Webサイトのデザインと開発を担当しました。","services":["software-development"]},
@@ -15,22 +15,13 @@
     {"slug":"am-corporate","client":"株式会社am.","title":"Webサイト制作・写真撮影","category":"Web制作・撮影","summary":"UI・コンセプト設計、写真撮影、ビジュアル・背景素材の制作、WordPressによるサイト実装、デプロイを担当しました。","services":["software-development"]},
     {"slug":"tuideny-ordering","client":"Tuideny","title":"食材提案・注文決済サービス","category":"Webシステム","summary":"要件定義、ログイン、食材提案・リクエスト、注文決済、通知、インフラ、テストを含む開発を担当しました。","services":["software-development","dx"]},
     {"slug":"mapconcierge-platform","client":"マップコンシェルジュ株式会社","title":"Web・データベース・API開発","category":"Web・データ基盤","summary":"企画、画面、データベース、API、サーバー構築など、複数の開発領域を支援しました。","services":["software-development","dx","fde"]},
-    {"slug":"3sunny-requirements","client":"株式会社3Sunny","title":"システム改修の要件定義","category":"要件定義","summary":"既存システムの改修に向けた要件定義を担当しました。","services":["dx","software-development","fde"]},
-    {"slug":"fourpoint-web","client":"フォーポイント株式会社","title":"PC・スマートフォン向けWeb実装","category":"Web制作","summary":"要件定義と、PC・スマートフォン向け画面のマークアップを担当しました。","services":["software-development"]},
-    {"slug":"t-square-food-ui","client":"ティ・スクエア株式会社","title":"飲食店向け画面・管理機能の開発","category":"業務システム・UI","summary":"Drink・Foodのスマートフォン向け画面、管理画面、データベース・APIの開発に関わりました。","services":["software-development","dx"]},
     {"slug":"yokohama-community-web","client":"NPO法人横浜コミュニティデザイン・ラボ","title":"地域に関わるWebサイト制作","category":"Web制作・地域支援","summary":"トップページ、サブページ、コンセプトページなどのWebサイト制作を担当しました。","services":["software-development","dx"]},
-    {"slug":"photon-mapping","client":"株式会社フォトン","title":"肝炎マッピングへの協力","category":"地理情報・可視化","summary":"肝炎マッピングのプロジェクトに関わる支援を行いました。","services":["software-development","dx"]},
     {"slug":"osaka-cerd-deco","client":"大阪市立大学 都市防災教育研究センター（当時）","title":"DECOアプリ開発","category":"大学・防災・アプリ","summary":"都市防災教育研究センターのDECOアプリに関わる開発を担当しました。","services":["software-development","dx"]},
     {"slug":"recruit-design","client":"株式会社リクルートホールディングス（当時）","title":"デザインコンサルティング","category":"デザイン支援","summary":"DesignCatとしてデザインコンサルティング業務を担当しました。","services":["fde"]}
   ],
   "commerce": [],
   "related": [
-    {"slug":"representative-townwork","client":"代表個人の参画経験／リクルートホールディングス","title":"タウンワークのUXリサーチ・改善","category":"代表の職歴","summary":"タウンワークに関するUXリサーチと改善に関わった、代表個人の職歴です。","services":["software-development","fde"]},
     {"slug":"representative-rainbowapps","client":"代表個人の経験／GCLOUD Inc.・RainbowApps","title":"スクール関連業務","category":"創業前の経験","summary":"DesignCat創業前に、代表個人としてスクール関連業務に関わりました。","services":["fde"]},
-    {"slug":"pokebuddy","client":"代表によるプロダクト開発","title":"PokeBuddy","category":"アプリ・AI活用","summary":"React Native・TypeScriptを用いたアプリ開発と、AIを活用した開発・運用。受託案件ではなく、プロダクトを継続して育てる経験です。","services":["software-development","ai-development"]},
-    {"slug":"comicholic","client":"代表によるプロダクト開発","title":"ComicHolic","category":"Web・モバイル","summary":"Web・モバイル、API、データ取り込み、SEO、運用改善に取り組むプロダクト開発です。","services":["software-development","ai-development"]},
-    {"slug":"studio-hub","client":"代表によるツール開発","title":"Studio Hub","category":"AI・業務ツール","summary":"案件、作業記録、GitHubの差分、成果物をまとめる開発業務ツール。AIを使う開発作業の管理に取り組んでいます。","services":["ai-development","dx"]},
-    {"slug":"dochub","client":"開発プロジェクト","title":"Dochub","category":"Web制作・関連プロジェクト","summary":"Sketchの調整とHTML・CSSの制作に関わるプロジェクト。取引先を特定した実績とは分けて紹介しています。","services":["software-development"]},
-    {"slug":"interactive-research","client":"代表による研究・作品制作","title":"Cascade","category":"研究・メディアアート","summary":"Unreal Engineを用いたインタラクティブ作品の試作。映像表現を中心に開発を進めている研究・作品制作です。","services":["software-development"]}
+    {"slug":"studio-hub","client":"代表によるツール開発","title":"Studio Hub","category":"AI・業務ツール","summary":"案件、作業記録、GitHubの差分、成果物をまとめる開発業務ツール。AIを使う開発作業の管理に取り組んでいます。","services":["ai-development","dx"]}
   ]
 }

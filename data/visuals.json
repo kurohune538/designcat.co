@@ -1,22 +1,42 @@
 [
   {
-    "slug": "comicholic-screen",
-    "name": "ComicHolic",
-    "category": "Web・アプリ開発",
-    "relationship": "代表によるプロダクト開発",
-    "headline": "情報を、探しやすい画面へ。",
-    "summary": "漫画のランキングや検索を扱うサービス。画面づくりと、作品情報を届ける仕組みの開発・運用に取り組んでいます。",
-    "role": "Web・モバイル開発、API・データ連携、運用改善",
-    "case": "comicholic",
-    "services": [
-      "software-development"
+    "slug": "comicholic",
+    "title": "ComicHolic",
+    "category": "漫画検索・ランキング",
+    "summary": "読みたい漫画を、人気ランキングやジャンルから探せるサービスです。作品データの収集から検索、Webとアプリの画面づくりまで、継続して開発・運用しています。",
+    "tags": ["Web・モバイル", "API連携", "検索・SEO"],
+    "services": ["software-development", "ai-development"],
+    "images": [
+      {
+        "src": "/assets/works/comicholic-ranking.jpg",
+        "width": 1510,
+        "height": 863,
+        "alt": "ComicHolicの人気漫画ランキング画面。期間・ジャンルの切り替えと作品一覧を表示。"
+      }
     ],
-    "image": {
-      "src": "/assets/works/comicholic-ranking.jpg",
-      "width": 1510,
-      "height": 863,
-      "alt": "ComicHolicの人気漫画ランキング画面。期間・ジャンルの切り替えと作品一覧を表示。",
-      "caption": "実際のランキング画面の一例"
-    }
+    "caption": "ComicHolicのランキング画面"
+  },
+  {
+    "slug": "pokebuddy",
+    "title": "PokeBuddy",
+    "category": "カードゲーム・対戦記録",
+    "summary": "ポケモンカードのデッキ管理、対戦記録、大会結果の検索を一つにまとめたアプリです。React NativeとTypeScriptで開発し、機能の改善や運用にAIを活用しています。",
+    "tags": ["React Native", "TypeScript", "AI活用"],
+    "services": ["software-development", "ai-development"],
+    "images": [
+      {
+        "src": "/assets/works/pokebuddy-deck-list.jpg",
+        "width": 736,
+        "height": 1600,
+        "alt": "PokeBuddyのデッキ一覧画面。デッキ別にカードの構成と枚数を表示。"
+      },
+      {
+        "src": "/assets/works/pokebuddy-tournament-list.jpg",
+        "width": 736,
+        "height": 1600,
+        "alt": "PokeBuddyの大会一覧画面。開催日、会場と優勝デッキを表示。"
+      }
+    ],
+    "caption": "PokeBuddyのデッキ一覧と大会一覧"
   }
 ]

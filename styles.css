@@ -1189,6 +1189,7 @@ select {
 .work-detail-hero h1 {
   font-size:clamp(32px,3.5vw,48px);
   line-height:1.6;
+  text-wrap:balance;
   margin-top:12px
 }
 .work-facts {
@@ -2137,121 +2138,122 @@ select {
     max-width:none
   }
 }
-/* Readable text at every breakpoint. */
+/* Product screenshots and project media */
 .visual-section {
   background:#f7f8f4
 }
 .visual-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:26px
 }
 .visual-card {
-  min-width:0;
-  background:var(--white);
-  border:1px solid var(--line);
-  display:flex;
-  flex-direction:column
-}
-.visual-image {
-  display:block;
-  position:relative;
-  background:#e9eee9;
-  aspect-ratio:4/3;
-  overflow:hidden
-}
-.visual-image img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block
-}
-.visual-image span {
-  position:absolute;
-  right:10px;
-  bottom:10px;
-  background:var(--forest);
-  color:#fff;
-  padding:3px 9px;
-  font-size:12px
-}
-.visual-image:hover span,.visual-image:focus-visible span {
-  background:var(--green)
-}
-.visual-card figcaption {
-  padding:10px 24px 0;
-  color:var(--muted);
-  font-size:12px
-}
-.visual-card-body {
-  padding:18px 24px 26px;
   display:flex;
   flex-direction:column;
+  background:var(--white);
+  border:1px solid var(--line)
+}
+.visual-image {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:8/5;
+  background:#e6eee8;
+  padding:3%;
+  gap:5%
+}
+.visual-image a {
+  display:block;
+  height:100%;
+  min-width:0;
+  cursor:zoom-in
+}
+.visual-image img {
+  height:100%;
+  width:100%;
+  object-fit:contain
+}
+.visual-mobile {
+  background:#e5ebe8
+}
+.visual-mobile a {
+  aspect-ratio:736/1600
+}
+.visual-mobile img {
+  border-radius:9% / 4.14%;
+  box-shadow:0 10px 20px #102e2221
+}
+.visual-card figcaption {
+  padding:12px 5% 0;
+  color:var(--muted);
+  font-size:13px
+}
+.visual-card-body {
   flex:1;
-  align-items:flex-start;
-  gap:13px
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  gap:12px;
+  padding:22px 5% 30px
 }
 .visual-card h3 {
-  font-size:24px;
-  line-height:1.4
+  font-size:clamp(25px,2.25vw,32px);
+  line-height:1.3
 }
-.visual-card-body>p:not(.case-label):not(.visual-headline) {
-  color:var(--muted);
-  font-size:14px
+.visual-card-body>p:not(.case-label) {
+  color:var(--muted)
 }
-.visual-headline {
-  font-weight:700;
-  font-size:17px
-}
-.visual-role {
-  border-top:1px solid var(--line);
-  padding-top:15px;
-  font-size:13px;
-  width:100%
-}
-.visual-role dt {
-  font-weight:700;
-  color:var(--green)
-}
-.visual-role dd {
-  margin-top:4px
+.visual-card-body .tags {
+  padding:4px 0 12px
 }
 .visual-card-body .text-link {
-  margin-top:auto;
-  font-size:14px
+  margin-top:auto
 }
-.visual-note {
-  margin-top:25px
+.work-highlight {
+  background:#fff;
+  padding-inline:clamp(20px,3vw,40px);
+  border-top:3px solid var(--green);
+  margin-bottom:20px
 }
-.visual-grid-single .visual-card {
-  display:grid;
-  grid-template-columns:1.2fr 1fr;
-  align-items:center
+.work-highlight .portfolio-list,.work-highlight .portfolio-item {
+  border:0
 }
-.visual-grid-single .visual-image {
-  aspect-ratio:auto
+.work-highlight h3 {
+  font-size:clamp(23px,2.2vw,31px);
+  line-height:1.4
 }
-.visual-grid-single .visual-image img {
-  height:auto
+.work-reel {
+  width:min(100%,360px);
+  justify-self:center;
+  min-width:0
 }
-.visual-grid-single figure {
-  padding:24px 0 24px 24px
+.work-reel iframe {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:9/16;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:12px
 }
-.visual-grid-single .visual-card-body {
-  padding:30px
+.work-reel figcaption {
+  text-align:center;
+  font-size:13px;
+  margin-top:12px;
+  color:var(--muted)
+}
+.work-reel a,.reel-notice a {
+  color:var(--green)
+}
+.reel-notice {
+  margin-top:24px
 }
 @media(max-width:760px) {
-  .visual-grid-single .visual-card {
-    display:flex
-  }
-  .visual-grid-single figure {
-    padding:0;
-    width:100%
-  }
-  .visual-grid-single .visual-card-body {
-    padding:18px 24px 26px
+  .visual-grid {
+    grid-template-columns:minmax(0,1fr)
   }
 }
+
 .tags li {
   font-size:14px
 }
