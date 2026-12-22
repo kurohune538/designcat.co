@@ -12,7 +12,7 @@ WORKS = json.loads((ROOT / 'data/works.json').read_text())
 PORTFOLIO = json.loads((ROOT / 'data/portfolio.json').read_text())
 PRODUCTS = json.loads((ROOT / 'data/visuals.json').read_text())
 PROJECTS = WORKS + PORTFOLIO['additional']
-REFERENCES = PRODUCTS + PROJECTS + PORTFOLIO['commerce'] + PORTFOLIO['related']
+REFERENCES = PRODUCTS + PROJECTS + PORTFOLIO['commerce']
 UPDATED = '2026-12-22'
 DETAILED_WORKS = {w['slug'] for w in WORKS}
 PAGES = []
@@ -90,11 +90,11 @@ def portfolio_rows(items):
 
 
 def work_section(service=None):
-    selected = [w for w in PROJECTS + PORTFOLIO['related'] if service in w['services']] if service else WORKS[:3]
+    selected = [w for w in PROJECTS if service in w['services']] if service else WORKS[:3]
     if not selected:
         return ''
     title = 'この領域につながる実績' if service else '課題と向き合い、<br>形にしてきた経験。'
-    note = '開発チームへの参画や受託での支援、関連する取り組みを紹介します。' if service else '業務の要件整理から、画面・システムの開発、継続支援まで。'
+    note = 'この分野で参画したプロジェクトと、担当した業務を紹介します。' if service else '業務の要件整理から、画面・システムの開発、継続支援まで。'
     if service:
         featured = BY_SLUG[service].get('featured_project')
         highlight = ''
@@ -240,11 +240,10 @@ def works():
         filters += '<option value="other">その他取引先</option>'
     commerce_jump = f'<a href="#commerce">物販・機器販売 {len(PORTFOLIO["commerce"])}件</a>' if PORTFOLIO['commerce'] else ''
     commerce_section = f'''<section class="section" id="commerce"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">OTHER BUSINESS</p><h2>物販・機器販売</h2></div><p>開発受託に加え、取り組んできた取引です。</p></div>{portfolio_rows(PORTFOLIO['commerce'])}</div></section>''' if PORTFOLIO['commerce'] else ''
-    body = f'''<section class="page-hero work-index-hero wrap"><p class="eyebrow">PROJECT EXPERIENCE</p><h1>事業の課題を、<br>動く仕組みへ。</h1><p class="page-lead">企業、大学、地域の現場へ。<br>Web制作からシステム開発、デザイン、技術指導まで、<br class="desktop-only">これまで関わったプロジェクトと取引をご紹介します。</p><div class="actions">{button('似た課題を相談する')}{button('実績・取引一覧を見る', '#projects', True)}</div><nav class="portfolio-jumps" aria-label="実績の種類"><a href="#projects">受託・取引実績 {len(PROJECTS)}件</a>{commerce_jump}<a href="#visual-works">自社プロダクト {len(PRODUCTS)}件</a><a href="#related-experience">関連する取り組み {len(PORTFOLIO['related'])}件</a></nav></section>
+    body = f'''<section class="page-hero work-index-hero wrap"><p class="eyebrow">PROJECT EXPERIENCE</p><h1>事業の課題を、<br>動く仕組みへ。</h1><p class="page-lead">企業、大学、地域の現場へ。<br>Web制作からシステム開発、デザイン、技術指導まで、<br class="desktop-only">これまで関わったプロジェクトと取引をご紹介します。</p><div class="actions">{button('似た課題を相談する')}{button('実績・取引一覧を見る', '#projects', True)}</div><nav class="portfolio-jumps" aria-label="実績の種類"><a href="#projects">受託・取引実績 {len(PROJECTS)}件</a>{commerce_jump}<a href="#visual-works">自社プロダクト {len(PRODUCTS)}件</a></nav></section>
 {product_section()}
 <section class="section section-soft" id="projects"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">CLIENTS & PROJECTS</p><h2>実績・取引一覧</h2></div><p>担当内容から、近い課題を見つけてください。<br>詳しい事例や、ご相談へ進めます。</p></div><div class="portfolio-controls" id="portfolio-controls" hidden><div><label for="portfolio-search">受託・取引実績を検索</label><input id="portfolio-search" type="search" maxlength="120" placeholder="会社名、案件名、開発内容"></div><div><label for="portfolio-service">相談したい領域</label><select id="portfolio-service">{filters}</select></div><button id="portfolio-reset" class="button button-secondary" type="button">条件をクリア</button></div><p id="portfolio-count" class="portfolio-count" role="status" aria-live="polite">{len(PROJECTS)}件を掲載</p>{portfolio_rows(PROJECTS)}<p id="portfolio-empty" class="portfolio-empty" hidden>条件に合う実績がありません。検索語や領域を変更してください。</p><p class="small-note portfolio-note">社名は現在または参画当時の名称です。開発チームの一員として参画した案件も含みます。</p></div></section>
 {commerce_section}
-<section class="section" id="related-experience"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">RELATED EXPERIENCE</p><h2>関連する取り組み</h2></div><p>代表の創業前の経験や、開発業務を支えるツールを紹介します。</p></div>{portfolio_rows(PORTFOLIO['related'])}</div></section>
 <section class="section"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">WHAT CONNECTS OUR WORK</p><h2>経験をつなぐ、<br>三つの強み。</h2></div></div><div class="case-grid"><article><p class="case-label">課題を整理する</p><h3>仕様が決まる前から。</h3><p>業務の要件整理やリサーチ、プロトタイピングの経験をもとに、何からつくるかを一緒に考えます。</p><a class="text-link" href="/services/dx/">DXの対応内容を見る</a></article><article><p class="case-label">領域をつなぐ</p><h3>画面と、裏側の仕組みを。</h3><p>デザインとフロントエンド、バックエンドを横断した開発経験をもとに、必要な技術と役割をつなぎます。</p><a class="text-link" href="/services/software-development/">ソフトウェア開発を見る</a></article><article><p class="case-label">チームを支える</p><h3>実装にも、技術の相談にも。</h3><p>継続的な開発やメンタリングの経験を活かし、チームに加わる形でもプロジェクトを支援します。</p><a class="text-link" href="/services/fde/">FDE・伴走支援を見る</a></article></div></div></section>
 <section class="contact-band" id="contact"><div class="wrap contact-band-inner"><div><p class="eyebrow">YOUR NEXT PROJECT</p><h2>「この事例に近い」から、<br>相談を始められます。</h2><p>今の業務、つくりたいもの、困っていること。<br>分かる範囲でお知らせください。</p></div>{button('実績をもとに相談する')}</div></section>'''
     page('/works/', '実績紹介｜業務DX・システム開発・デザイン支援', description, body,
@@ -277,7 +276,7 @@ def company():
 def contact():
     options = '<option value="undecided">まだ決まっていない・複数の領域</option>' + ''.join(f'<option value="{s["slug"]}">{s["name"]}</option>' for s in SERVICES)
     case_options = '<option value="">指定なし</option>'
-    for label, entries in [('受託・取引実績', PROJECTS), ('物販・機器販売', PORTFOLIO['commerce']), ('自社プロダクト', PRODUCTS), ('関連する取り組み', PORTFOLIO['related'])]:
+    for label, entries in [('受託・取引実績', PROJECTS), ('物販・機器販売', PORTFOLIO['commerce']), ('自社プロダクト', PRODUCTS)]:
         if not entries:
             continue
         case_options += f'<optgroup label="{label}">' + ''.join(f'<option value="{w["slug"]}" data-service="{w["services"][0] if w["services"] else "undecided"}">{e(work_label(w))}</option>' for w in entries) + '</optgroup>'

@@ -19,9 +19,5 @@
     {"slug":"osaka-cerd-deco","client":"大阪市立大学 都市防災教育研究センター（当時）","title":"DECOアプリ開発","category":"大学・防災・アプリ","summary":"都市防災教育研究センターのDECOアプリに関わる開発を担当しました。","services":["software-development","dx"]},
     {"slug":"recruit-design","client":"株式会社リクルートホールディングス（当時）","title":"デザインコンサルティング","category":"デザイン支援","summary":"DesignCatとしてデザインコンサルティング業務を担当しました。","services":["fde"]}
   ],
-  "commerce": [],
-  "related": [
-    {"slug":"representative-rainbowapps","client":"代表個人の経験／GCLOUD Inc.・RainbowApps","title":"スクール関連業務","category":"創業前の経験","summary":"DesignCat創業前に、代表個人としてスクール関連業務に関わりました。","services":["fde"]},
-    {"slug":"studio-hub","client":"代表によるツール開発","title":"Studio Hub","category":"AI・業務ツール","summary":"案件、作業記録、GitHubの差分、成果物をまとめる開発業務ツール。AIを使う開発作業の管理に取り組んでいます。","services":["ai-development","dx"]}
-  ]
+  "commerce": []
 }
